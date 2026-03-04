@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial - Cadoro & Ascenza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #07070c;
+            --panel: #090b12;
+            --accent: #ff4500;
+            --text: #ffffff;
+            --muted: #cbd5e1;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            font-family: 'Urbanist', sans-serif;
+            background: var(--bg);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 85% 10%, rgba(255, 69, 0, 0.2), transparent 35%),
+                radial-gradient(circle at 10% 80%, rgba(59, 130, 246, 0.15), transparent 40%),
+                linear-gradient(140deg, #030308 0%, #08080f 55%, #05050a 100%);
+            z-index: -2;
+            animation: ambientShift 16s ease-in-out infinite alternate;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100svh;
+            min-height: 680px;
+            scroll-snap-align: start;
+            background: linear-gradient(160deg, rgba(8, 8, 12, 0.84), rgba(7, 12, 22, 0.9));
+            color: var(--text);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: clamp(28px, 5vw, 60px);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            isolation: isolate;
+        }
+
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -8%;
+            width: min(42vw, 520px);
+            aspect-ratio: 1;
+            background: radial-gradient(circle, rgba(255, 69, 0, 0.16) 0%, transparent 68%);
+            z-index: 0;
+            pointer-events: none;
+            transform: translate3d(0, 0, 0);
+            animation: floatBlob 10s ease-in-out infinite;
+        }
+
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.02), transparent 15%, transparent 85%, rgba(255,255,255,0.02));
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4 { margin: 0; font-weight: 700; }
+
+        .slide-title {
+            font-size: clamp(34px, 5vw, 64px);
+            margin-bottom: clamp(20px, 3vw, 40px);
+            text-transform: capitalize;
+            z-index: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .slide-title span, h1 span, h2 span { color: var(--accent); }
+        p, li { font-size: clamp(15px, 1.45vw, 20px); line-height: 1.5; color: var(--muted); }
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1;
+            width: min(100%, 1540px);
+            margin: 0 auto;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 700ms ease, opacity 700ms ease;
+        }
+
+        .slide-container.is-visible .content-area {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(24px, 4vw, 60px);
+            align-items: center;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(16px, 2vw, 30px);
+            align-items: stretch;
+        }
+
+        .tiled-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(14px, 1.7vw, 20px);
+        }
+
+        .tile {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+            padding: clamp(18px, 2.7vw, 40px);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 1.8vw, 25px);
+            transition: transform 320ms ease, box-shadow 320ms ease, border-color 320ms ease;
+        }
+
+        .tile:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 69, 0, 0.45);
+        }
+
+        .tile-icon {
+            font-size: clamp(22px, 2.3vw, 32px);
+            color: var(--accent);
+            width: clamp(46px, 4.2vw, 60px);
+            height: clamp(46px, 4.2vw, 60px);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 0 rgba(255, 69, 0, 0.4);
+            animation: pulseRing 2.8s infinite;
+        }
+
+        .tile-text h3 { font-size: clamp(20px, 2vw, 24px); margin-bottom: 8px; color: #fff; }
+        .tile-text p { font-size: clamp(14px, 1.2vw, 16px); color: #94a3b8; }
+
+        .investment-layout {
+            display: grid;
+            grid-template-columns: minmax(300px, 450px) 1fr;
+            gap: clamp(24px, 4vw, 60px);
+        }
+
+        .price-box {
+            background: rgba(255, 69, 0, 0.06);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: clamp(20px, 2vw, 30px);
+            margin-top: 20px;
+            box-shadow: inset 0 0 0 1px rgba(255, 69, 0, 0.12);
+        }
+
+        .price-label { font-size: 16px; text-transform: uppercase; letter-spacing: 2px; color: #94a3b8; margin-bottom: 10px; }
+        .price-value { font-size: clamp(52px, 6vw, 72px); font-weight: 700; color: var(--accent); margin: 0; line-height: 1; }
+
+        .footer {
+            position: absolute;
+            bottom: clamp(20px, 2.5vw, 40px);
+            left: clamp(28px, 5vw, 60px);
+            right: clamp(28px, 5vw, 60px);
+            display: flex;
+            justify-content: space-between;
+            font-size: clamp(11px, 1vw, 14px);
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 18px;
+            z-index: 10;
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 14px;
+            box-shadow: 0 16px 45px rgba(0,0,0,0.45);
+            transition: transform 400ms ease, filter 400ms ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.02);
+            filter: saturate(1.1);
+        }
+
+        .presentation-controls {
+            position: fixed;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 50;
+            backdrop-filter: blur(6px);
+            background: rgba(3, 6, 14, 0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 999px;
+        }
+
+        .control-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(15, 23, 42, 0.6);
+            color: #fff;
+            cursor: pointer;
+            transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.06);
+            background: rgba(255, 69, 0, 0.18);
+            border-color: rgba(255, 69, 0, 0.6);
+        }
+
+        .slide-indicator {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            z-index: 60;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(8, 8, 12, 0.65);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #fff;
+            font-size: 13px;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+        }
+
+        .top-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            z-index: 100;
+        }
+
+        .top-progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #ff4500, #fb923c);
+            transition: width 260ms ease;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.8);
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        @keyframes ambientShift {
+            0% { filter: hue-rotate(0deg) saturate(100%); }
+            100% { filter: hue-rotate(-12deg) saturate(120%); }
+        }
+
+        @keyframes floatBlob {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(-20px, 24px, 0) scale(1.06); }
+        }
+
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(255, 69, 0, 0.35); }
+            70% { box-shadow: 0 0 0 16px rgba(255, 69, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 69, 0, 0); }
+        }
+
+        @media (max-width: 1100px) {
+            .two-column, .three-column, .tiled-grid, .investment-layout {
+                grid-template-columns: 1fr;
+            }
+            .slide-container {
+                min-height: 100svh;
+            }
+            .presentation-controls {
+                right: 10px;
+            }
+            .footer {
+                position: static;
+                margin-top: 18px;
+                padding-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: CAPA -->
+    <div class="slide-container" id="slide1">
+        <div class="content-area" style="text-align: center;">
+            <p style="text-transform: uppercase; letter-spacing: 5px; color: #ff4500; font-weight: 500; margin-bottom: 20px;">ASCENZA BENTO</p>
+            <h1 style="font-size: clamp(54px, 10vw, 110px); line-height: 0.9; margin: 0;">CADORO<br><span>HIGH-TICKET</span></h1>
+            <p style="max-width: 700px; margin: 40px auto 0; font-size: 24px; color: #94a3b8;">Proposta de Reposicionamento Físico e Estratégia Digital de Alta Conversão.</p>
+        </div>
+        <div class="footer">
+            <div>PROPOSTA COMERCIAL</div>
+            <div>2026</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: ANÁLISE INTERNA -->
+    <div class="slide-container" id="slide2">
+        <div class="content-area">
+            <h2 class="slide-title">Análise Clínica: <span>O Interno</span></h2>
+            <div class="two-column">
+                <div class="image-container">
+                    <!-- Imagem gerada na conversa anterior como exemplo -->
+                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=2070&auto=format&fit=crop" alt="Loja Organizada Minimalista" style="height: 400px; object-fit: cover;">
+                </div>
+                <div>
+                    <h3 style="font-size: 28px; margin-bottom: 20px;">A relação entre volume e luxo</h3>
+                    <p>Atualmente, o excesso de estoque exposto desvaloriza o produto high-ticket. Luxo é <strong>espaço negativo</strong> e curadoria.</p>
+                    <ul style="margin-top: 30px; list-style: none; padding: 0;">
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-check" style="color:#ff4500; margin-right:15px;"></i> Redução de 40% do volume visual.</li>
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-check" style="color:#ff4500; margin-right:15px;"></i> Ocultação de ferramentas operacionais.</li>
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-check" style="color:#ff4500; margin-right:15px;"></i> Storytelling na mesa central (Cross-sell).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><div>ASCENZA BENTO</div><div>SLIDE 02</div></div>
+    </div>
+
+    <!-- SLIDE 3: NOSSA SOLUÇÃO (PILARES FÍSICOS) -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">Nossa <span>Solução</span></h2>
+        <div class="content-area">
+            <div class="tiled-grid">
+                <div class="tile">
+                    <div class="tile-icon"><i class="fa-solid fa-expand"></i></div>
+                    <div class="tile-text">
+                        <h3>Espaço Negativo</h3>
+                        <p>Redução drástica de peças por arara para aumentar percepção de exclusividade.</p>
+                    </div>
+                </div>
+                <div class="tile">
+                    <div class="tile-icon"><i class="fa-solid fa-gem"></i></div>
+                    <div class="tile-text">
+                        <h3>Curadoria Focal</h3>
+                        <p>Mesa central transformada em altar de desejo com looks coordenados.</p>
+                    </div>
+                </div>
+                <div class="tile">
+                    <div class="tile-icon"><i class="fa-solid fa-palette"></i></div>
+                    <div class="tile-text">
+                        <h3>Color Blocking</h3>
+                        <p>Organização por degradê e blocos de cores para harmonia visual imediata.</p>
+                    </div>
+                </div>
+                <div class="tile">
+                    <div class="tile-icon"><i class="fa-solid fa-eye-slash"></i></div>
+                    <div class="tile-text">
+                        <h3>Operação Invisível</h3>
+                        <p>Eliminação de caixas, calculadoras e steamers do campo de visão do cliente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><div>ASCENZA BENTO</div><div>SLIDE 03</div></div>
+    </div>
+
+    <!-- SLIDE 4: IDENTIDADE OLFATIVA -->
+    <div class="slide-container" id="slide-olfativa">
+        <h2 class="slide-title">Implementação de <span>Identidade Olfativa</span></h2>
+        <div class="content-area">
+            <div class="three-column">
+                <div class="tile" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 30px;">
+                    <i class="fa-solid fa-spray-can-sparkles" style="font-size: 30px; color: #ff4500; margin-bottom: 10px;"></i>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">Curadoria e Implementação</h3>
+                    <p style="font-size: 15px; color: #cbd5e1; margin-bottom: 5px; margin-top: 0;">De fragrância premium personalizada, com:</p>
+                    <ul style="font-size: 15px; color: #94a3b8; padding-left: 15px; margin: 0; line-height: 1.6;">
+                        <li>Seleção de fornecedor especializado</li>
+                        <li>Definição da pirâmide olfativa</li>
+                        <li>Escolha do sistema de difusão profissional</li>
+                    </ul>
+                </div>
+                <div class="tile" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 30px;">
+                    <i class="fa-solid fa-flask" style="font-size: 30px; color: #ff4500; margin-bottom: 10px;"></i>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">Construção da Fragrância</h3>
+                    <p style="font-size: 15px; color: #cbd5e1; margin-bottom: 5px; margin-top: 0;">Desenvolvida conforme:</p>
+                    <ul style="font-size: 15px; color: #94a3b8; padding-left: 15px; margin: 0; margin-bottom: 15px; line-height: 1.6;">
+                        <li>Posicionamento da marca</li>
+                        <li>Perfil do público</li>
+                        <li>Sensação desejada no ambiente</li>
+                    </ul>
+                    <p style="font-size: 15px; color: #ff4500; font-weight: bold; margin: 0;">Estrutura: Notas de saída | Corpo | Fundo</p>
+                </div>
+                <div class="tile" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 30px;">
+                    <i class="fa-solid fa-gem" style="font-size: 30px; color: #ff4500; margin-bottom: 10px;"></i>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">Benefícios</h3>
+                    <ul style="font-size: 16px; color: #94a3b8; list-style-type: none; padding: 0; margin: 0; line-height: 1.8;">
+                        <li><strong style="color: #fff;">•</strong> Eleva a percepção de valor</li>
+                        <li><strong style="color: #fff;">•</strong> Cria memória sensorial</li>
+                        <li><strong style="color: #fff;">•</strong> Diferencia a experiência da marca</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><div>ASCENZA BENTO</div><div>SLIDE 04</div></div>
+    </div>
+
+    <!-- SLIDE 5: ESTRATÉGIA DE TRÁFEGO E VÍDEOS -->
+    <div class="slide-container" id="slide-trafego">
+        <h2 class="slide-title">Estratégia de <span>Tráfego e Conteúdo</span></h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <p style="font-size: 22px; margin-bottom: 30px; color: #cbd5e1; margin-top: 0;">Não basta organizar a casa; precisamos levar o <strong>público classe A</strong> até ela através de uma engenharia de desejo.</p>
+                    
+                    <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 25px;">
+                        <i class="fa-solid fa-film" style="color: #ff4500; font-size: 24px; margin-top: 5px;"></i>
+                        <div>
+                            <h4 style="font-size: 20px; color: #fff; margin: 0 0 5px 0;">5 Vídeos Cinematográficos / Mês</h4>
+                            <p style="font-size: 16px; color: #94a3b8; margin: 0;">Produção audiovisual de alto padrão. O foco não é "mostrar roupa", mas transmitir lifestyle, exclusividade e textura.</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 25px;">
+                        <i class="fa-brands fa-instagram" style="color: #ff4500; font-size: 24px; margin-top: 5px;"></i>
+                        <div>
+                            <h4 style="font-size: 20px; color: #fff; margin: 0 0 5px 0;">Vitrine Digital (3 Posts/Semana)</h4>
+                            <p style="font-size: 16px; color: #94a3b8; margin: 0;">Curadoria de feed. O Instagram será a extensão da loja física, mantendo a regra do espaço negativo e elegância.</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 20px; align-items: flex-start;">
+                        <i class="fa-solid fa-crosshairs" style="color: #ff4500; font-size: 24px; margin-top: 5px;"></i>
+                        <div>
+                            <h4 style="font-size: 20px; color: #fff; margin: 0 0 5px 0;">Tráfego Pago Segmentado</h4>
+                            <p style="font-size: 16px; color: #94a3b8; margin: 0;">Usamos vídeos para atrair um público restrito (por renda e região), direcionando-os para a Landing Page e loja física.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-container" style="text-align: center; height: 100%;">
+                    <div style="background: rgba(255, 69, 0, 0.05); border: 1px solid rgba(255, 69, 0, 0.2); padding: 50px 30px; border-radius: 12px; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <i class="fa-solid fa-filter-circle-dollar" style="font-size: 60px; color: #ff4500; margin-bottom: 20px;"></i>
+                        <h3 style="font-size: 24px; color: #fff; margin-bottom: 15px;">O Funil High-Ticket</h3>
+                        <p style="font-size: 16px; color: #94a3b8; margin: 0; text-align: center;">Vídeo cria o desejo &rarr; Tráfego segmenta a renda &rarr; Landing Page gera autoridade &rarr; Loja física concretiza a venda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><div>ASCENZA BENTO</div><div>SLIDE 05</div></div>
+    </div>
+
+    <!-- SLIDE 6: LANDING PAGE DE CONVERSÃO -->
+    <div class="slide-container" id="slide-lp">
+        <h2 class="slide-title">Landing Page <span>de Conversão</span></h2>
+        <div class="content-area">
+            <div class="tiled-grid">
+                <div class="tile">
+                    <div class="tile-icon"><i class="fa-brands fa-react"></i></div>
+                    <div class="tile-text">
+                        <h3>Performance em React</h3>
+                        <p>Site ultrarrápido com Next.js. A velocidade é o primeiro sinal de luxo digital.</p>
+                    </div>
+                </div>
+                <div class="tile">
+                    <div class="tile-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div class="tile-text">
+                        <h3>UI/UX High-Ticket</h3>
+                        <p>Design minimalista focado em converter tráfego qualificado em clientes reais.</p>
+                    </div>
+                </div>
+                <div class="tile">
+                    <div class="tile-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <div class="tile-text">
+                        <h3>Mobile-First</h3>
+                        <p>Experiência fluida para quem vem do Instagram. Otimização total para smartphones.</p>
+                    </div>
+                </div>
+                <div class="tile">
+                    <div class="tile-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="tile-text">
+                        <h3>Copywriting Estratégico</h3>
+                        <p>Textos que vendem exclusividade e autoridade, eliminando objeções de preço.</p>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 40px; color: #ff4500; font-family: monospace; font-size: 18px;">Acesse o protótipo: <a href="https://cadorosite.vercel.app" target="_blank">cadorosite.vercel.app</a></p>
+        </div>
+        <div class="footer"><div>ASCENZA BENTO</div><div>SLIDE 06</div></div>
+    </div>
+
+    <!-- SLIDE 7: VALORES E INVESTIMENTO -->
+    <div class="slide-container" id="slide-investimento">
+        <h2 class="slide-title">Valores e <span>Investimento</span></h2>
+        <div class="content-area">
+            <div class="investment-layout">
+                <div>
+                    <div class="tile" style="margin-bottom: 20px; padding: 25px;">
+                        <i class="fa-solid fa-layer-group" style="color:#ff4500; font-size: 24px; width: 30px;"></i>
+                        <span style="font-size: 16px; font-weight: bold;">SETUP (SITE + PROJETO LOJA)</span>
+                    </div>
+                    <div class="tile" style="margin-bottom: 20px; padding: 25px;">
+                        <i class="fa-solid fa-video" style="color:#ff4500; font-size: 24px; width: 30px;"></i>
+                        <span style="font-size: 16px; font-weight: bold;">5 VÍDEOS + 3 POSTS SEMANAIS</span>
+                    </div>
+                    <div class="tile" style="margin-bottom: 20px; padding: 25px;">
+                        <i class="fa-solid fa-chart-line" style="color:#ff4500; font-size: 24px; width: 30px;"></i>
+                        <span style="font-size: 16px; font-weight: bold;">GESTÃO DE TRÁFEGO PAGO</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="price-box">
+                        <p class="price-label">Valor Inicial (Setup + 1º Mês)</p>
+                        <p class="price-value">R$ 8.500</p>
+                    </div>
+                    <div class="price-box" style="border-left-color: #fff; background: rgba(255,255,255,0.02);">
+                        <p class="price-label">Manutenção Mensal (Fee Agência)</p>
+                        <p class="price-value" style="color:#fff;">R$ 3.500</p>
+                    </div>
+                    <p style="font-size: 14px; margin-top: 25px; color: #64748b; line-height: 1.6;">*Verba de anúncios recomendada: R$ 1.500 a R$ 2.000 mensais.<br>(Valor pago diretamente ao Meta/Google Ads).</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><div>ASCENZA BENTO</div><div>SLIDE 07</div></div>
+    </div>
+
+    <!-- SLIDE 8: FECHAMENTO -->
+    <div class="slide-container" id="slide-fim">
+        <div class="content-area" style="text-align: center;">
+            <h2 style="font-size: clamp(44px, 8vw, 88px); margin-bottom: 20px;">Próximos <span>Passos?</span></h2>
+            <p style="font-size: 24px; color: #94a3b8;">Estamos prontos para elevar o nível da Cadoro.</p>
+            <div style="margin-top: 60px;">
+                <p style="font-size: 18px; letter-spacing: 2px; color: #fff;">ASCENZA BENTO | ESTRATÉGIA HIGH-TICKET</p>
+            </div>
+        </div>
+        <div class="footer"><div>CADORO BOUTIQUE</div><div>CONTATO@ASCENZA.COM</div></div>
+    </div>
+
+    <div class="top-progress">
+        <div class="top-progress-bar" id="top-progress-bar"></div>
+    </div>
+    <div class="slide-indicator" id="slide-indicator">Slide 01 / 08</div>
+    <div class="presentation-controls" aria-label="Controles da apresentação">
+        <button class="control-btn" id="prev-slide" aria-label="Slide anterior"><i class="fa-solid fa-chevron-up"></i></button>
+        <button class="control-btn" id="next-slide" aria-label="Próximo slide"><i class="fa-solid fa-chevron-down"></i></button>
+        <button class="control-btn" id="toggle-fullscreen" aria-label="Ativar ou desativar tela cheia"><i class="fa-solid fa-expand"></i></button>
+    </div>
+
+    <script>
+        const slides = Array.from(document.querySelectorAll('.slide-container'));
+        const indicator = document.getElementById('slide-indicator');
+        const progressBar = document.getElementById('top-progress-bar');
+        const prevBtn = document.getElementById('prev-slide');
+        const nextBtn = document.getElementById('next-slide');
+        const fullscreenBtn = document.getElementById('toggle-fullscreen');
+        let currentIndex = 0;
+
+        const goToSlide = (index) => {
+            const target = slides[Math.max(0, Math.min(index, slides.length - 1))];
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        const formatIndex = (num) => String(num).padStart(2, '0');
+
+        const updateUI = (index) => {
+            currentIndex = index;
+            indicator.textContent = `Slide ${formatIndex(index + 1)} / ${formatIndex(slides.length)}`;
+            progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const index = slides.indexOf(entry.target);
+                    entry.target.classList.add('is-visible');
+                    updateUI(index);
+                }
+            });
+        }, { threshold: 0.65 });
+
+        slides.forEach((slide) => observer.observe(slide));
+
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+        fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+                return;
+            }
+            document.exitFullscreen().catch(() => {});
+        }
+
+        window.addEventListener('keydown', (event) => {
+            const downKeys = ['ArrowDown', 'PageDown', ' '];
+            const upKeys = ['ArrowUp', 'PageUp'];
+            if (downKeys.includes(event.key)) {
+                event.preventDefault();
+                goToSlide(currentIndex + 1);
+            }
+            if (upKeys.includes(event.key)) {
+                event.preventDefault();
+                goToSlide(currentIndex - 1);
+            }
+            if (event.key === 'Home') {
+                event.preventDefault();
+                goToSlide(0);
+            }
+            if (event.key === 'End') {
+                event.preventDefault();
+                goToSlide(slides.length - 1);
+            }
+            if (event.key.toLowerCase() === 'f') {
+                event.preventDefault();
+                toggleFullscreen();
+            }
+        });
+
+        updateUI(0);
+    </script>
+
+</body>
+</html>
